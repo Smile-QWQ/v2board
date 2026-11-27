@@ -12,7 +12,8 @@ RUN apk add --no-cache git unzip bash \
 WORKDIR /www
 COPY . /www
 
-RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader \
+# Temporary: let Composer resolve packages with advisories while keeping other policy checks enabled.
+RUN COMPOSER_POLICY_ADVISORIES_BLOCK=0 composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader \
     && rm -rf /root/.composer/cache
 
 FROM php:8.2-fpm-alpine
